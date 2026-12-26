@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کلاسینو</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:linear-gradient(135deg,#101a35,#263e83);
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#8ab4ff}
+.page{
+ width:min(440px,92%);
+ margin:35px auto;
+ background:#fff;
+ color:#1e293b;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 15px 50px #0005;
+ text-align:center;
+}
+.page h2{color:#243d80}
+.page p{color:#64748b;font-size:13px;line-height:2}
+input{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:12px 0;
+ border:1px solid #d5dced;
+ border-radius:10px;
+ font-size:14px;
+ font-family:inherit;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border:0;
+ border-radius:10px;
+ background:#3159cf;
+ color:white;
+ font-size:14px;
+ font-family:inherit;
+ cursor:pointer;
+}
+button:hover{filter:brightness(.9)}
+.secondary{background:#e8edf8;color:#243d80}
+.hidden{display:none!important}
+.back{margin-top:15px}
+.notice{color:#d33;font-size:13px;min-height:20px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎓 کلاسینو</div>
+ <div>کلاس آنلاین</div>
+</header>
+
+<!-- صفحه اصلی -->
+<section class="page" id="home">
+ <h1 style="color:#3159cf">به کلاسینو خوش آمدید</h1>
+ <p>برای ادامه، نقش خود را انتخاب کنید.</p>
+ <button onclick="showPage('student')">👨‍🎓 ورود دانش‌آموز</button>
+ <button onclick="showPage('teacher')">👨‍🏫 ورود معلم</button>
+ <button onclick="showPage('create')">➕ ساخت کلاس</button>
+ <button onclick="showPage('admin')">🔐 ورود مدیر</button>
+</section>
+
+<!-- صفحه دانش آموز -->
+<section class="page hidden" id="student">
+ <h2>ورود دانش‌آموز</h2>
+ <p>اطلاعات خود را وارد کنید.</p>
+ <input id="sFirst" placeholder="نام">
+ <input id="sLast" placeholder="نام خانوادگی">
+ <input id="sCode" placeholder="کد کلاس">
+ <button onclick="studentEnter()">ورود به کلاس</button>
+ <div class="notice" id="sError"></div>
+ <button class="secondary back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<!-- صفحه معلم -->
+<section class="page hidden" id="teacher">
+ <h2>ورود معلم</h2>
+ <p>برای ورود به کلاس، اطلاعات معلمی را وارد کنید.</p>
+ <input id="tName" placeholder="نام معلم">
+ <input id="tCode" placeholder="کد کلاس">
+ <input id="tTeacherCode" placeholder="کد معلمی" type="password">
+ <button onclick="teacherEnter()">ورود معلم</button>
+ <div class="notice" id="tError"></div>
+ <button class="secondary back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<!-- صفحه ساخت کلاس -->
+<section class="page hidden" id="create">
+ <h2>ساخت کلاس جدید</h2>
+ <p>مشخصات کلاس و معلم را وارد کنید.</p>
+ <input id="cName" placeholder="نام کلاس">
+ <input id="cTeacher" placeholder="نام و نام خانوادگی معلم">
+ <input id="cCode" placeholder="کد مدیریتی" type="password">
+ <button onclick="createClass()">ساخت کلاس</button>
+ <div class="notice" id="cError"></div>
+ <button class="secondary back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<!-- صفحه مدیر -->
+<section class="page hidden" id="admin">
+ <h2>ورود مدیر</h2>
+ <p>اطلاعات مدیریتی خود را وارد کنید.</p>
+ <input id="aFirst" placeholder="نام">
+ <input id="aLast" placeholder="نام خانوادگی">
+ <input id="aClass" placeholder="کد کلاس">
+ <input id="aCode" placeholder="کد مدیریتی" type="password">
+ <button onclick="adminEnter()">ورود مدیر</button>
+ <div class="notice" id="aError"></div>
+ <button class="secondary back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<!-- صفحه داخل کلاس -->
+<section class="page hidden" id="classroom">
+ <h2>🎓 کلاس آنلاین</h2>
+ <h3 id="welcome"></h3>
+ <p id="classInfo"></p>
+ <button onclick="alert('محیط کلاس آنلاین در مرحله بعد ساخته می‌شود.')">ورود به محیط کلاس</button>
+ <button class="secondary" onclick="showPage('home')">خروج</button>
+</section>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function openClass(name,code){
+ document.getElementById('welcome').textContent='خوش آمدید '+name;
+ document.getElementById('classInfo').textContent='کد کلاس: '+code;
+ showPage('classroom');
+}
+
+// این قسمت‌ها در نسخه آزمایشی فقط ظاهر و جابه‌جایی صفحات را نشان می‌دهند.
+function studentEnter(){
+ const first=sFirst.value.trim();
+ const last=sLast.value.trim();
+ const code=sCode.value.trim();
+
+ if(!first||!last||!code){
+  sError.textContent='تمام قسمت‌ها را پر کنید.';
+  return;
+ }
+ openClass(first+' '+last,code);
+}
+
+function teacherEnter(){
+ const name=tName.value.trim();
+ const code=tCode.value.trim();
+ const teacherCode=tTeacherCode.value.trim();
+
+ if(!name||!code||!teacherCode){
+  tError.textContent='تمام قسمت‌ها را پر کنید.';
+  return;
+ }
+ tError.textContent='برای تأیید کد معلمی باید به سرور وصل شویم.';
+}
+
+function createClass(){
+ const name=cName.value.trim();
+ const teacher=cTeacher.value.trim();
+ const code=cCode.value.trim();
+
+ if(!name||!teacher||!code){
+  cError.textContent='تمام قسمت‌ها را پر کنید.';
+  return;
+ }
+ cError.textContent='برای ساخت واقعی کلاس و ثبت کد آن باید به سرور وصل شویم.';
+}
+
+function adminEnter(){
+ const first=aFirst.value.trim();
+ const last=aLast.value.trim();
+ const cls=aClass.value.trim();
+ const code=aCode.value.trim();
+
+ if(!first||!last||!cls||!code){
+  aError.textContent='تمام قسمت‌ها را پر کنید.';
+  return;
+ }
+ aError.textContent='برای بررسی کد مدیریتی باید به سرور متصل شویم.';
+}
+</script>
+</body>
+</html>
